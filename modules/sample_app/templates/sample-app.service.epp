@@ -1,0 +1,17 @@
+<%- | String $app_dir, String $app_user, String $app_group, Integer $app_port | -%>
+[Unit]
+Description=Sample Node.js Application
+After=network.target
+
+[Service]
+Type=simple
+User=<%= $app_user %>
+Group=<%= $app_group %>
+WorkingDirectory=<%= $app_dir %>
+ExecStart=/usr/bin/node <%= $app_dir %>/sample-app.js
+Restart=on-failure
+RestartSec=10
+Environment=PORT=<%= $app_port %>
+
+[Install]
+WantedBy=multi-user.target

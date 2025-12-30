@@ -1,0 +1,8 @@
+<%- | String $log_monitor_path, String $source_type | -%>
+# Splunk Inputs Configuration
+# Managed by Puppet - do not edit manually
+
+[monitor://<%= $log_monitor_path %>]
+disabled = false
+sourcetype = <%= $source_type %>
+index = main

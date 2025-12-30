@@ -1,0 +1,20 @@
+[Unit]
+Description=Splunk Enterprise
+After=network.target
+
+[Service]
+Type=forking
+User=splunk
+Group=splunk
+ExecStart=/opt/splunk/bin/splunk start --accept-license --answer-yes --no-prompt
+ExecStop=/opt/splunk/bin/splunk stop
+ExecReload=/opt/splunk/bin/splunk restart
+Restart=on-failure
+RestartSec=30
+LimitNOFILE=65536
+LimitNPROC=16384
+TimeoutStartSec=300
+TimeoutStopSec=300
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+---
+# Common Hiera data for monitoring stack
+# Customize these values for your environment
+
+# Sample Application settings
+sample_app::app_port: 3005
+sample_app::log_dir: '/opt/splunk/var/log'
+
+# Prometheus settings
+prometheus::version: '2.52.0'
+prometheus::port: 9090
+prometheus::scrape_interval: 15
+# IMPORTANT: Set this to your Splunk instance's private IP
+prometheus::splunk_instance_ip: '10.0.1.100'
+
+# Splunk settings
+splunk::version: '8.2.6'
+splunk::build: 'a6fe1ee8894b'
+splunk::web_port: 8000
+splunk::mgmt_port: 8089
+# IMPORTANT: Change this password in production!
+# Use hiera-eyaml for encryption: https://github.com/voxpupuli/hiera-eyaml
+splunk::admin_user: 'admin'
+splunk::admin_password: 'YourSecurePassword123!'
+splunk::source_type: 'sampleapp'

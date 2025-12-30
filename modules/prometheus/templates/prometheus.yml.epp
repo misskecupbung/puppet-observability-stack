@@ -1,0 +1,30 @@
+<%- | Integer $scrape_interval, Integer $sample_app_port, String $splunk_instance_ip | -%>
+# Prometheus configuration
+# Managed by Puppet - do not edit manually
+
+global:
+  scrape_interval: <%= $scrape_interval %>s
+  evaluation_interval: <%= $scrape_interval %>s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+rule_files: []
+
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Local sample application
+  - job_name: 'sampleapp_monitor'
+    static_configs:
+      - targets: ['localhost:<%= $sample_app_port %>']
+
+  # Remote Splunk instance sample application
+  - job_name: 'sampleapp_splunk'
+    static_configs:
+      - targets: ['<%= $splunk_instance_ip %>:<%= $sample_app_port %>']
